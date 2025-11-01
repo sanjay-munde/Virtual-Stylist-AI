@@ -1,5 +1,5 @@
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { Header } from './components/Header';
 import { ImageUploader } from './components/ImageUploader';
 import { OutfitCard } from './components/OutfitCard';
@@ -25,6 +25,16 @@ const App: React.FC = () => {
         setGeneratedOutfits([]);
         setError(null);
     };
+
+    useEffect(() => {
+        const objectUrl = originalImage?.preview;
+
+        return () => {
+            if (objectUrl) {
+                URL.revokeObjectURL(objectUrl);
+            }
+        };
+    }, [originalImage]);
 
     const handleGenerateOutfits = useCallback(async () => {
         if (!originalImage) return;
