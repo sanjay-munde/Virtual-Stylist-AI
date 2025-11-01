@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Virtual Stylist AI",
+  "description": "Upload a photo of a clothing item and get AI-generated outfit ideas. The AI analyzes your item and creates three distinct, shoppable looks (Casual, Business, Night Out) visualized as flat-lay images.",
+  "requestFramePermissions": []
+}
